@@ -1972,7 +1972,7 @@ test('product navigation preserves the current tab and never carries private con
   const destinations = {
     pharma: 'https://pharma.helveticlens.ch/',
     legal: 'https://legal.helveticlens.ch/',
-    platform: 'https://helveticlens.ch/',
+    platform: 'https://helveticlens.ch/today',
     finance: "https://finance.helveticlens.ch/",
     "legal-feed": "https://legalfeed.helveticlens.ch/",
   };
