@@ -1973,6 +1973,8 @@ test('product navigation preserves the current tab and never carries private con
     pharma: 'https://pharma.helveticlens.ch/',
     legal: 'https://legal.helveticlens.ch/',
     platform: 'https://helveticlens.ch/',
+    finance: "https://finance.helveticlens.ch/",
+    "legal-feed": "https://legalfeed.helveticlens.ch/",
   };
   for (const current of Object.keys(destinations)) {
     const html = renderToStaticMarkup(
@@ -1986,8 +1988,9 @@ test('product navigation preserves the current tab and never carries private con
     const links = [...html.matchAll(/<a ([^>]+)>/g)].map(
       ([_, attributes]) => attributes,
     );
-    assert.equal(links.length, 2);
-    assert.match(html, /aria-current="true"/);
+    assert.equal(links.length, 4);
+    assert.equal(new Set(links.map(link => link.match(/href="([^"]+)"/)[1])).size, 4);
+    assert.equal(html.match(/aria-current="true"/g)?.length, 1);
     assert.doesNotMatch(html, /CONFIDENTIAL_QUESTION|PRIVATE_ID|SECRET_VALUE/);
     for (const attributes of links) {
       const href = attributes.match(/href="([^"]+)"/)[1];

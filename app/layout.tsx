@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { THEME_BOOTSTRAP } from '@/lib/theme-preference';
 import './globals.css';
 import './visual-language.css';
+import "../vendor/catalog/navigation.css";
 import './source-reading.css';
 import './saved-comparisons.css';
 import './version-context.css';
